@@ -1,122 +1,177 @@
 @font-face {
     font-family: "Outfit";
-    src: url("./assets/fonts/outfit/Outfit-VariableFont_wght.ttf");
+    src: url("./assets/fonts/outfit/Outfit-VariableFont_wght.ttf") format("truetype");
     font-weight: 100 900;
+    font-display: swap;
 }
 
 @font-face {
     font-family: "Young Serif";
-    src: url("./assets/fonts/young-serif/YoungSerif-Regular.ttf");
+    src: url("./assets/fonts/young-serif/YoungSerif-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-display: swap;
 }
+
+:root {
+    --cream: hsl(30, 54%, 90%);
+    --white: hsl(0, 0%, 100%);
+    --text: hsl(24, 5%, 18%);
+    --brown: hsl(14, 45%, 36%);
+    --rose: hsl(332, 51%, 32%);
+    --prep-bg: hsl(330, 100%, 98%);
+    --border: hsl(30, 18%, 87%);
+    --link-blue: hsl(228, 45%, 44%);
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
-    background-color: hsl(30, 54%, 90%);
+    margin: 0;
+    background-color: var(--cream);
     font-family: "Outfit", sans-serif;
-    font-size: 16px;
-    color: hsl(24, 5%, 18%);
+    font-size: 1rem;
     line-height: 1.5;
-    overflow-x: hidden;
+    color: var(--text);
 }
 
 .card {
-    background-color: white;
-    max-width: 736px;
-    margin: 20px auto;
-    padding: 40px;
-    border-radius: 24px;
+    background-color: var(--white);
+    max-width: 46rem;
+    margin: 1.25rem auto;
+    padding: 2.5rem;
+    border-radius: 1.5rem;
 }
 
-img {
-    width: 100%;
-    border-radius: 12px;
-    margin-bottom: 32px;
+.card__image {
     display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.75rem;
+    margin-bottom: 2rem;
 }
 
-h1 {
+.card__title {
     font-family: "Young Serif", serif;
-    font-weight: normal;
-    color: hsl(14, 45%, 36%);
-    font-size: 32px;
-    margin-top: 0;
-    margin-bottom: 24px;
+    font-weight: 400;
+    color: var(--brown);
+    font-size: 2rem;
+    margin: 0 0 1.5rem;
+    line-height: 1.25;
 }
 
-h2 {
+.card__intro {
+    margin: 0;
+}
+
+.card__heading {
     font-family: "Young Serif", serif;
-    font-weight: normal;
-    color: hsl(332, 51%, 32%);
-    font-size: 28px;
-    margin-top: 32px;
-    margin-bottom: 16px;
+    font-weight: 400;
+    color: var(--rose);
+    font-size: 1.75rem;
+    margin: 0 0 1rem;
 }
 
-li {
-    margin-bottom: 8px;
+.card__section {
+    margin-top: 2rem;
 }
 
-ul li::marker {
-    color: hsl(14, 45%, 36%);
+.card__section--divided {
+    border-top: 1px solid var(--border);
+    padding-top: 2rem;
 }
 
-ol li::marker {
-    color: hsl(14, 45%, 36%);
-    font-weight: bold;
+.card__list li {
+    margin-bottom: 0.5rem;
+    padding-left: 0.5rem;
+}
+
+.card__list li::marker {
+    color: var(--brown);
+}
+
+ol.card__list li::marker {
+    font-weight: 700;
 }
 
 .prep {
-    background-color: hsl(330, 100%, 98%);
-    padding: 24px;
-    border-radius: 12px;
-    margin-top: 24px;
+    background-color: var(--prep-bg);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    margin-top: 1.5rem;
 }
 
-.prep h2 {
-    margin-top: 0;
-    font-size: 20px;
+.prep__title {
+    font-family: "Young Serif", serif;
+    font-weight: 400;
+    color: var(--rose);
+    font-size: 1.25rem;
+    margin: 0 0 1rem;
 }
 
-.divided {
-    border-top: 1px solid hsl(30, 18%, 87%);
-    padding-top: 32px;
+.prep__list li {
+    margin-bottom: 0.5rem;
+    padding-left: 0.5rem;
 }
 
-table {
+.prep__list li::marker {
+    color: var(--brown);
+}
+
+.nutrition {
     width: 100%;
     border-collapse: collapse;
 }
 
-td {
-    padding: 12px 24px;
-    border-bottom: 1px solid hsl(30, 18%, 87%);
+.nutrition th,
+.nutrition td {
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
 }
 
-td strong {
-    color: hsl(332, 51%, 32%);
+.nutrition th {
+    font-weight: 400;
 }
 
-tr:last-child td {
+.nutrition td {
+    font-weight: 700;
+    color: var(--rose);
+}
+
+.nutrition tr:last-child th,
+.nutrition tr:last-child td {
     border-bottom: none;
 }
-@media (max-width: 600px) {
+
+.attribution {
+    font-size: 0.6875rem;
+    text-align: center;
+    padding: 1rem;
+}
+
+.attribution a {
+    color: var(--link-blue);
+}
+
+@media (max-width: 37.5rem) {
     .card {
         margin: 0;
-        padding: 24px;
+        padding: 1.5rem;
         border-radius: 0;
     }
 
-    td {
-        padding: 12px 8px;
+    .card__title {
+        font-size: 1.75rem;
     }
 
-    h1 {
-        font-size: 28px;
+    .card__heading {
+        font-size: 1.5rem;
     }
 
-    h2 {
-        font-size: 24px;
+    .nutrition th,
+    .nutrition td {
+        padding: 0.75rem 0.5rem;
     }
 }
